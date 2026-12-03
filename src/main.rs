@@ -38,7 +38,7 @@ async fn process(mut socket: TcpStream) {
             break
         }
 
-        let (val, len) = parse_resp(&buf)?;
+        let (val, len) = parse_resp(&buf).unwrap();
         println!("{:?} {:?}", val, len);
 
         socket.write_all(b"+PONG\r\n").await.unwrap();
