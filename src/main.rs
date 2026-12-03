@@ -25,6 +25,8 @@ async fn process(mut socket: TcpStream) {
             break
         }
 
+        println!("TESTING {}", buf[:n]);
+
         socket.write_all(b"+PONG\r\n").await.unwrap();
     }
     
